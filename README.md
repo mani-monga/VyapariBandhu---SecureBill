@@ -53,6 +53,26 @@ npx tauri dev
 - Tauri dev is configured to use Expo web on `http://localhost:8081/?platform=web`
 - Desktop packaging uses `npx expo export --platform web`
 - The app uses local Dexie storage, so data is stored on-device per browser or desktop app profile
+- `src-tauri/target/` is generated automatically when Tauri or Cargo builds the desktop app; it should stay out of git because it is local build output, large, and machine-specific
+
+## Tauri Setup
+
+Anyone cloning the repo can generate the Tauri build files locally. The `src-tauri/target/` folder is not required in the repository.
+
+Install dependencies and run the desktop app:
+
+```bash
+npm install
+npx tauri dev
+```
+
+Build the desktop app:
+
+```bash
+npx tauri build
+```
+
+If Rust is not installed yet, install Rust first so Cargo is available before running the Tauri commands.
 
 ## Data and Backup
 
